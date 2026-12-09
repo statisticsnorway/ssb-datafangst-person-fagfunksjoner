@@ -121,7 +121,7 @@ def hent_status_pl(
         pq.ParquetDataset(filepath, filesystem=fs, filters=filters if filters else None)
     ).read()
 
-    df = pl.from_arrow(df)
+    df = pl.DataFrame(df)
 
     if "__index_level_0__" in df.columns:
         df = df.drop("__index_level_0__")
@@ -194,7 +194,7 @@ def hent_utvalg_pl(instrument_id: str) -> pl.DataFrame:
         )
     ).read()
 
-    df = pl.from_arrow(df)
+    df = pl.DataFrame(df)
 
     if "__index_level_0__" in df.columns:
         df = df.drop("__index_level_0__")
@@ -299,7 +299,7 @@ def make_bolk(row: str) -> str:
             return match.group(1)
         elif (match := re.search(r"skjema\.([^\.]+(?:\.[^\.]+))\.", row)) is not None:
             return match.group(1)
-        elif (match := re.search("skjema\.\s*(\w+)", row)) is not None:
+        elif (match := re.search(r"skjema\.\s*(\w+)", row)) is not None:
             return match.group(1)
         else:
             return row
