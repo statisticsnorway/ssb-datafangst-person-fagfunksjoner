@@ -577,7 +577,7 @@ def file_concat_pl(
     table_df = pq.ParquetDataset(
         files, filesystem=fs, schema=union_schema, filters=filters if filters else None
     ).read()
-    table_df = pl.from_arrow(table_df)
+    table_df = pl.DataFrame(table_df)
 
     if "__index_level_0__" in table_df.columns:
         table_df = table_df.drop("__index_level_0__")
@@ -681,7 +681,7 @@ def para_concat_pl(
     table_df = pq.ParquetDataset(
         files, filesystem=fs, schema=union_schema, filters=filters if filters else None
     ).read()
-    table_df = pl.from_arrow(table_df)
+    table_df = pl.DataFrame(table_df)
 
     if "__index_level_0__" in table_df.columns:
         table_df = table_df.drop("__index_level_0__")
