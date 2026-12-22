@@ -18,7 +18,6 @@
 [pypi status]: https://pypi.org/project/ssb-datafangst-person-fagfunksjoner/
 [documentation]: https://statisticsnorway.github.io/ssb-datafangst-person-fagfunksjoner
 [tests]: https://github.com/statisticsnorway/ssb-datafangst-person-fagfunksjoner/actions?workflow=Tests
-
 [sonarcov]: https://sonarcloud.io/summary/overall?id=statisticsnorway_ssb-datafangst-person-fagfunksjoner
 [sonarquality]: https://sonarcloud.io/summary/overall?id=statisticsnorway_ssb-datafangst-person-fagfunksjoner
 [pre-commit]: https://github.com/pre-commit/pre-commit
